@@ -6,21 +6,39 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
+
+            // Basic info
             $table->string('name');
             $table->string('email')->unique();
+            $table->string('lrn')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+
+            // Student info
+            $table->date('birth_date');
+            $table->string('gender');
+            $table->string('grade_level');
+            $table->string('address');
+            $table->string('past_school')->nullable();
+
+            // Parent/Guardian
+            $table->string('father_name')->nullable();
+            $table->string('father_contact')->nullable();
+            $table->string('mother_name')->nullable();
+            $table->string('mother_contact')->nullable();
+            $table->string('guardian_name')->nullable();
+            $table->string('guardian_contact')->nullable();
+
             $table->rememberToken();
+            $table->timestamps();
+
+            // Optional Jetstream fields if you use them
             $table->foreignId('current_team_id')->nullable();
             $table->string('profile_photo_path', 2048)->nullable();
-            $table->timestamps();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
@@ -39,9 +57,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('users');

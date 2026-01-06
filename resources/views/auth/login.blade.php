@@ -1,48 +1,87 @@
 <x-guest-layout>
-    <x-authentication-card>
-        <x-slot name="logo">
-            <x-authentication-card-logo />
-        </x-slot>
+    <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-700 via-blue-600 to-purple-700 px-4">
 
-        <x-validation-errors class="mb-4" />
+        <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
 
-        @session('status')
-            <div class="mb-4 font-medium text-sm text-green-600">
-                {{ $value }}
-            </div>
-        @endsession
-
-        <form method="POST" action="{{ route('login') }}">
-            @csrf
-
-            <div>
-                <x-label for="email" value="{{ __('Email') }}" />
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+            <!-- Logo -->
+            <div class="text-center mb-6">
+                <x-authentication-card-logo class="mx-auto h-14 w-14" />
+                <h1 class="mt-4 text-2xl font-bold text-gray-800">
+                    Student Portal
+                </h1>
+                <p class="text-sm text-gray-500">
+                    Login using your Learner Reference Number
+                </p>
             </div>
 
-            <div class="mt-4">
-                <x-label for="password" value="{{ __('Password') }}" />
-                <x-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="current-password" />
-            </div>
+            <!-- Errors -->
+            <x-validation-errors class="mb-4" />
 
-            <div class="block mt-4">
-                <label for="remember_me" class="flex items-center">
-                    <x-checkbox id="remember_me" name="remember" />
-                    <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-                </label>
-            </div>
+            <!-- Form -->
+            <form method="POST" action="{{ route('login') }}" class="space-y-5">
+                @csrf
 
-            <div class="flex items-center justify-end mt-4">
-                @if (Route::has('password.request'))
-                    <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                        {{ __('Forgot your password?') }}
+                <!-- LRN -->
+                <div>
+                    <x-label for="lrn" value="Learner Reference Number (LRN)" />
+                    <x-input
+                        id="lrn"
+                        name="lrn"
+                        type="text"
+                        class="mt-1 block w-full rounded-lg"
+                        required
+                        autofocus
+                        placeholder="123456789012" />
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <x-label for="password" value="Password" />
+                    <x-input
+                        id="password"
+                        name="password"
+                        type="password"
+                        class="mt-1 block w-full rounded-lg"
+                        required
+                        placeholder="••••••••" />
+                </div>
+
+                <!-- Remember + Forgot -->
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center">
+                        <x-checkbox name="remember" />
+                        <span class="ml-2 text-gray-600">Remember me</span>
+                    </label>
+
+                    @if (Route::has('password.request'))
+                    <a href="{{ route('password.request') }}"
+                        class="text-indigo-600 hover:text-indigo-800 font-medium">
+                        Forgot password?
                     </a>
-                @endif
+                    @endif
+                </div>
 
-                <x-button class="ms-4">
-                    {{ __('Log in') }}
-                </x-button>
+                <!-- Login Button -->
+                <button
+                    type="submit"
+                    class="w-full py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition">
+                    Log in
+                </button>
+            </form>
+
+            <!-- Divider -->
+            <div class="my-6 flex items-center">
+                <div class="flex-grow border-t"></div>
+                <span class="mx-3 text-sm text-gray-400">New student?</span>
+                <div class="flex-grow border-t"></div>
             </div>
-        </form>
-    </x-authentication-card>
+
+            <!-- Register -->
+            <a href="{{ route('register') }}"
+                class="block text-center w-full py-3 border border-indigo-600 text-indigo-600 rounded-lg font-semibold hover:bg-indigo-50 transition">
+                Just enrolling? Join us
+            </a>
+
+        </div>
+    </div>
 </x-guest-layout>

@@ -29,7 +29,20 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'lrn',
+        'birth_date',
+        'gender',
+        'grade_level',
+        'address',
+        'past_school',
+        'father_name',
+        'father_contact',
+        'mother_name',
+        'mother_contact',
+        'guardian_name',
+        'guardian_contact',
     ];
+
 
     /**
      * The attributes that should be hidden for serialization.
